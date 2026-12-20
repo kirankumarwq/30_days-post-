@@ -14,7 +14,7 @@ def parse_frontmatter(raw):
     if len(parts) < 3:
         return {}, raw.strip()
     meta = {}
-    for line in parts[1].strip().splitlines()
+    for line in parts[1].strip().splitlines():
         if ":" not in line:
             continue
         k, v = line.split(":", 1)
