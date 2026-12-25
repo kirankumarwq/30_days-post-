@@ -1,26 +1,39 @@
 name: Daily DEV.to Auto-Publisher
+
 on:
   schedule:
-    - cron: "30 3 * * *" # 9:00 AM IST
+    # 03:30 UTC = 09:00 AM IST every day
+    - cron: "30 3 * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - env:
+
+      - name: Generate and publish DEV.to article
+        env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 publish_devto.py
-      - run: |
-          if [ -n "$(git status --porcelain published_log.json)" ]; then
+
+      - name: Commit generated post and log
+        run: |
+          if [ -n "$(git status --porcelain posts published_log.json 2>/dev/null)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add published_log.json
-            git commit -m "Update DEV.to published log"
+            git add published_log.json posts/ 2>/dev/null || true
+            git commit -m "Auto-publish daily DEV.to networking post"
             git push
           fi
