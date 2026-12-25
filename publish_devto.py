@@ -17,31 +17,37 @@ POSTS_DIR = Path("posts")
 LOG_FILE = Path("published_log.json")
 IST = timezone(timedelta(hours=5, minutes=30))
 
+# Fresh start schedule: Day 2 (2026-12-25) through Day 30 (2027-01-22)
 TOPIC_SCHEDULE = [
-    ("2026-12-26", "day-07", "Ports Every IT Admin Should Know by Heart"),
-    ("2026-12-27", "day-08", "CGNAT Explained: Why Your Public IP Might Not Be Public"),
-    ("2026-12-28", "day-09", "IKEv1 vs. IKEv2: What Changes When You Upgrade a Tunnel"),
-    ("2026-12-29", "day-10", "How to Read NO_PROPOSAL_CHOSEN in 60 Seconds"),
-    ("2026-12-30", "day-11", "Phase 1 vs. Phase 2 in IPsec VPNs (With the Rekey Trap)"),
-    ("2026-12-31", "day-12", "Perfect Forward Secrecy (PFS): Why One Checkbox Breaks Rekeys"),
-    ("2027-01-01", "day-13", "Hairpin NAT & Loopback: Why You Can't Always Ping Your Own Public IP"),
-    ("2027-01-02", "day-14", "Policy-Based vs. Route-Based VPNs: Which One Scales Better?"),
-    ("2027-01-03", "day-15", "The 5-Step Escalation Ladder When a Branch Goes Offline"),
-    ("2027-01-04", "day-16", "Why ping 8.8.8.8 Fails Even When the Internet Works"),
-    ("2027-01-05", "day-17", "Gateway Pings Fine, Internet Is Dead: What to Check Next"),
-    ("2027-01-06", "day-18", "Decoding High Latency Spikes: LAN Wi-Fi vs. ISP Routing"),
-    ("2027-01-07", "day-19", "DNS Caching Bugs: When flushdns Fixes It (and When It Doesn't)"),
-    ("2027-01-08", "day-20", "Dual-WAN Failover Without Breaking Active Directory or VPNs"),
-    ("2027-01-09", "day-21", "MTU & MSS Clamping: The Silent Killer of Slow Web Portals"),
-    ("2027-01-10", "day-22", "7 PowerShell One-Liners Every IT Support Tech Should Save"),
-    ("2027-01-11", "day-23", "Building a Simple Multi-Branch Connectivity Monitor From Scratch"),
-    ("2027-01-12", "day-24", "ICMP vs. TCP Port Checks: Designing Smarter Uptime Alerts"),
-    ("2027-01-13", "day-25", "Documenting Branch Networks So Future-You Doesn't Panic"),
-    ("2027-01-14", "day-26", "Secure Remote Support: Public RDP vs. SSL VPN + LAN IP"),
-    ("2027-01-15", "day-27", "How to Write an ISP Escalation Email That Gets Fixed Faster"),
-    ("2027-01-16", "day-28", "PPPoE vs. Static IP Lines for Small Offices"),
-    ("2027-01-17", "day-29", "Building a Morning Network Health Checklist (Takes 5 Minutes)"),
-    ("2027-01-18", "day-30", "What 30 Days of Writing About Networking Taught Me"),
+    ("2026-12-25", "day-02", "Subnetting Without the Headache: A Practical /24 to /30 Guide"),
+    ("2026-12-26", "day-03", "Default Gateway vs. DNS Server: Why One Fails Differently"),
+    ("2026-12-27", "day-04", "TCP vs. UDP: Why Ping Works While VoIP or Video Stutters"),
+    ("2026-12-28", "day-05", "Static IP vs. DHCP vs. DHCP Reservation"),
+    ("2026-12-29", "day-06", "ARP Explained: How Devices Actually Find Each Other on a LAN"),
+    ("2026-12-30", "day-07", "Ports Every IT Admin Should Know by Heart"),
+    ("2026-12-31", "day-08", "CGNAT Explained: Why Your Public IP Might Not Be Public"),
+    ("2027-01-01", "day-09", "IKEv1 vs. IKEv2: What Changes When You Upgrade a Tunnel"),
+    ("2027-01-02", "day-10", "How to Read NO_PROPOSAL_CHOSEN in 60 Seconds"),
+    ("2027-01-03", "day-11", "Phase 1 vs. Phase 2 in IPsec VPNs (With the Rekey Trap)"),
+    ("2027-01-04", "day-12", "Perfect Forward Secrecy (PFS): Why One Checkbox Breaks Rekeys"),
+    ("2027-01-05", "day-13", "Hairpin NAT & Loopback: Why You Can't Always Ping Your Own Public IP"),
+    ("2027-01-06", "day-14", "Policy-Based vs. Route-Based VPNs: Which One Scales Better?"),
+    ("2027-01-07", "day-15", "The 5-Step Escalation Ladder When a Branch Goes Offline"),
+    ("2027-01-08", "day-16", "Why ping 8.8.8.8 Fails Even When the Internet Works"),
+    ("2027-01-09", "day-17", "Gateway Pings Fine, Internet Is Dead: What to Check Next"),
+    ("2027-01-10", "day-18", "Decoding High Latency Spikes: LAN Wi-Fi vs. ISP Routing"),
+    ("2027-01-11", "day-19", "DNS Caching Bugs: When flushdns Fixes It (and When It Doesn't)"),
+    ("2027-01-12", "day-20", "Dual-WAN Failover Without Breaking Active Directory or VPNs"),
+    ("2027-01-13", "day-21", "MTU & MSS Clamping: The Silent Killer of Slow Web Portals"),
+    ("2027-01-14", "day-22", "7 PowerShell One-Liners Every IT Support Tech Should Save"),
+    ("2027-01-15", "day-23", "Building a Simple Multi-Branch Connectivity Monitor From Scratch"),
+    ("2027-01-16", "day-24", "ICMP vs. TCP Port Checks: Designing Smarter Uptime Alerts"),
+    ("2027-01-17", "day-25", "Documenting Branch Networks So Future-You Doesn't Panic"),
+    ("2027-01-18", "day-26", "Secure Remote Support: Public RDP vs. SSL VPN + LAN IP"),
+    ("2027-01-19", "day-27", "How to Write an ISP Escalation Email That Gets Fixed Faster"),
+    ("2027-01-20", "day-28", "PPPoE vs. Static IP Lines for Small Offices"),
+    ("2027-01-21", "day-29", "Building a Morning Network Health Checklist (Takes 5 Minutes)"),
+    ("2027-01-22", "day-30", "What 30 Days of Writing About Networking Taught Me"),
 ]
 
 
@@ -157,7 +163,7 @@ def publish_to_devto(devto_key, meta, body):
         headers={
             "Content-Type": "application/json",
             "api-key": devto_key,
-            "User-Agent": "devto-auto-publisher/2.0",
+            "User-Agent": "devto-auto-publisher/2.1",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -167,6 +173,7 @@ def publish_to_devto(devto_key, meta, body):
 def save_generated_markdown(path, meta, body):
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
     tags_str = ", ".join(meta["tags"])
+    cover_line = f'cover_image: "{meta["cover_image"]}"\n' if meta.get("cover_image") else ""
     md = (
         f'---\n'
         f'title: "{meta["title"].replace(chr(34), chr(39))}"\n'
@@ -175,6 +182,7 @@ def save_generated_markdown(path, meta, body):
         f'tags: {tags_str}\n'
         f'series: "{meta["series"]}"\n'
         f'publish_date: "{meta["publish_date"]}"\n'
+        f'{cover_line}'
         f'---\n\n'
         f'{body.strip()}\n'
     )
@@ -237,7 +245,7 @@ def main():
         }
         body = generated["body_markdown"].strip()
 
-        # Check if user uploaded a matching cover image in images/
+        # Automatically attach matching cover image from images/day-XX.png
         for ext in ("png", "jpg", "jpeg", "webp"):
             img_path = Path("images") / f"{slug}.{ext}"
             if img_path.exists():
