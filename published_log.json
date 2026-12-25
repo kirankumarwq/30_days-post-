@@ -13,5 +13,10 @@
     "id": 5364558,
     "url": "https://dev.to/kirankumar_a/default-gateway-vs-dns-server-why-one-fails-differently-3a6i",
     "published_at": "2026-12-25T11:17:08.562100+05:30"
+  },
+  "day-04.md": {
+    "id": 5367224,
+    "url": "https://dev.to/kirankumar_a/tcp-vs-udp-why-ping-works-while-voip-or-video-stutters-ol0",
+    "published_at": "2026-12-25T16:23:31.478117+05:30"
   }
 }
