@@ -17,7 +17,6 @@ POSTS_DIR = Path("posts")
 LOG_FILE = Path("published_log.json")
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Fresh start schedule: Day 2 (2026-12-25) through Day 30 (2027-01-22)
 TOPIC_SCHEDULE = [
     ("2026-12-25", "day-02", "Subnetting Without the Headache: A Practical /24 to /30 Guide"),
     ("2026-12-26", "day-03", "Default Gateway vs. DNS Server: Why One Fails Differently"),
@@ -163,7 +162,7 @@ def publish_to_devto(devto_key, meta, body):
         headers={
             "Content-Type": "application/json",
             "api-key": devto_key,
-            "User-Agent": "devto-auto-publisher/2.1",
+            "User-Agent": "devto-auto-publisher/2.2",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -220,7 +219,7 @@ def main():
             print("Published:", res.get("url"))
             return 0
 
-    # 2. Otherwise, auto-generate the next unpublished scheduled topic via Gemini API
+    # 2. Otherwise, auto-generate the very next unpublished topic (no date blocker)
     if not gemini_key:
         print("No due .md files and GEMINI_API_KEY secret is missing.", file=sys.stderr)
         return 1
@@ -229,9 +228,6 @@ def main():
         fname = f"{slug}.md"
         if fname in log:
             continue
-        if sched_date > today_ist:
-            print(f"Next topic {fname} is scheduled for {sched_date} (today IST is {today_ist}).")
-            return 0
 
         print(f"Generating {fname} with Gemini API: {title}")
         generated = generate_post_with_gemini(gemini_key, title)
@@ -241,7 +237,7 @@ def main():
             "description": generated.get("description", ""),
             "tags": generated["tags"],
             "series": "30 Days of Practical Networking",
-            "publish_date": sched_date,
+            "publish_date": today_ist,
         }
         body = generated["body_markdown"].strip()
 
