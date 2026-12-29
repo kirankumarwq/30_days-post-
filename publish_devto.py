@@ -129,7 +129,7 @@ def generate_post_with_gemini(gemini_key, topic_title):
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"]
-            parsed = json.loads(text)
+            parsed = json.loads(text, strict=False)
             parsed["tags"] = clean_tags(parsed.get("tags", []))
             return parsed
         except urllib.error.HTTPError as err:
